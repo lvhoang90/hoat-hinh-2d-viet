@@ -4,6 +4,13 @@ Bộ dựng clip dọc hoạt hình 2D bằng mã: chợ nổi, dãy nhà trọ,
 
 ![Clip mẫu](anh/mau.jpg)
 
+## Học miễn phí
+
+Chưa biết bắt đầu từ đâu? Vào khóa **[Dựng clip 2D, 3D cùng Claude](https://dungclip.isavietnam.app)**: 15 bài tiếng Việt, học từ con số 0, thi đạt có chứng nhận của Viện ISA.
+
+- Chỉ có điện thoại: [ráp clip có giọng, có phụ đề ngay trên web](https://dungclip.isavietnam.app/phong-thu#rap), không cần cài gì.
+- Cài bộ này từng bước: [bài 7](https://dungclip.isavietnam.app/bai/bo-cong-cu-2d).
+
 ## Dùng với Claude Code
 
 ```bash
@@ -71,4 +78,4 @@ Mã và hình vẽ: MIT, dùng thương mại thoải mái, giữ lại tệp `L
 
 ---
 
-**English:** Code-only 2D cartoon toolkit for vertical videos with Vietnamese scenery, Vietnamese TTS, word-timed captions and CC0 sound effects. Works as a Claude skill or from the command line. MIT licensed.
+**English:** Code-only 2D cartoon toolkit for vertical videos with Vietnamese scenery, Vietnamese TTS, word-timed captions and CC0 sound effects. Works as a Claude skill or from the command line. MIT licensed. Free course (in Vietnamese): https://dungclip.isavietnam.app
