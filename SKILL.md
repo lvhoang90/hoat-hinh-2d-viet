@@ -9,6 +9,20 @@ Mỗi clip gồm hai tệp cùng tên trong `tin/`: `<ma>.json` (lời, chữ, �
 
 Cách cài ở `README.md`. Tên kênh, ID, ảnh đại diện sửa ở `xuong/kenh.js`; màu ở đầu `xuong/thuong_hieu.css`.
 
+## Trước hết: máy có đọc được giọng chưa
+
+Giọng đọc **không nằm sẵn** trong skill, phải cài VieNeu-TTS một lần. Trước khi làm clip đầu tiên trên một máy, chạy trong `xuong/`:
+
+```bash
+python lam_clip.py --kiem
+```
+
+(Dùng `python3` hoặc `py` tùy máy.) Còn dòng `THIẾU` thì cho người dùng xem danh sách và lệnh cài, họ đồng ý thì cài rồi kiểm lại.
+
+- **Không giao clip thiếu lời đọc mà không nói.** Giọng giả chỉ là tiếng xè giữ chỗ để chụp khung hình, không phải giọng đọc.
+- Máy không cài được (khung chat web, không tải được mô hình): nói thẳng là chưa làm được giọng ở đây. Chỉ hai lối ra: làm trên Claude Code ở máy tính, hoặc tự thu giọng rồi ráp ở https://dungclip.isavietnam.app/phong-thu#rap.
+- Không tự thay bằng dịch vụ giọng khác, nhất là dịch vụ trả tiền, khi người dùng chưa đồng ý.
+
 ## Trình tự
 
 Chạy trong thư mục `xuong/`. `T` là `../tin/<ma>.json`, `D` là một thư mục dựng bất kỳ ngoài kho.
@@ -16,10 +30,11 @@ Chạy trong thư mục `xuong/`. `T` là `../tin/<ma>.json`, `D` là một thư
 1. **Viết lời** vào JSON, viết diễn xuất vào JS. Số hàm trong `KICH.canh` bằng số cảnh `vui` (cảnh `ket` không cần hàm).
 2. **Soát mốc**: `python soat_moc.py T`, phải ra `Mốc thiếu: 0`.
 3. **Xem hình bằng giọng giả** (khỏi chờ thu): `python giong_gia.py T D`, rồi `python dung.py T D --anh 1,4,8` để chụp khung ở giây 1, 4, 8 vào `D/anh/`. Nhìn ảnh, sửa cho tới khi ưng.
-4. **Thu giọng**: `python doc_giong.py T D --luot 7`. Muốn nhanh thì mở hai tiến trình `--phan 0/2` và `--phan 1/2`.
-5. **Máy nghe lại và chọn lượt**: `python chon_luot.py T D --cham 0/1`, rồi `python chon_luot.py T D`. Câu nào báo `NGHI SAI` nhiều hoặc rõ dưới 0,85 thì viết lại câu, đừng chỉ thu thêm.
-6. **Xóa giọng giả nếu dùng chung D**, rồi `python dung.py T D`. Ra `D/<ma>.mp4`, 1080x1920, 30 khung/giây, khoảng -14 LUFS.
-7. Xem lại lưới khung và nghe cả clip trước khi giao.
+4. **Làm trọn clip có giọng thật**: `python lam_clip.py T D`. Lệnh này kiểm máy rồi tự chạy bước 5 tới 7. Cần làm lẻ từng bước, ví dụ thu lại một câu, thì dùng các lệnh dưới.
+5. **Thu giọng**: `python doc_giong.py T D --luot 7`. Muốn nhanh thì mở hai tiến trình `--phan 0/2` và `--phan 1/2`.
+6. **Máy nghe lại và chọn lượt**: `python chon_luot.py T D --cham 0/1`, rồi `python chon_luot.py T D`. Câu nào báo `NGHI SAI` nhiều hoặc rõ dưới 0,85 thì viết lại câu, đừng chỉ thu thêm.
+7. **Dựng**: `python dung.py T D`. Còn giọng giả thì lệnh này tự dừng. Ra `D/<ma>.mp4`, 1080x1920, 30 khung/giây, khoảng -14 LUFS.
+8. Xem lại lưới khung và nghe cả clip trước khi giao. Báo rõ cho người dùng clip đang dùng giọng nào.
 
 ## Tệp JSON
 

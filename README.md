@@ -19,6 +19,16 @@ git clone https://github.com/lvhoang90/hoat-hinh-2d-viet ~/.claude/skills/hoat-h
 
 Rồi nói, ví dụ: "Dùng skill hoat-hinh-2d-viet làm clip 45 giây kể chuyện anh Hai đi chợ nổi quên đem bóp."
 
+## Clip không có giọng đọc?
+
+Giọng đọc không nằm sẵn trong skill, phải cài VieNeu-TTS một lần. Dán câu này vào Claude Code:
+
+> Dùng skill hoat-hinh-2d-viet, chạy `lam_clip.py --kiem` để xem máy tôi thiếu gì. Đưa lệnh cài cho tôi duyệt. Cài xong thì chạy `lam_clip.py` để làm clip có giọng đọc thật.
+
+Nghe tiếng xè xè thay vì lời đọc nghĩa là clip đang dùng giọng giả, chỉ để xem hình. Bản mới không cho xuất mp4 bằng giọng giả nữa. Ai tải skill trước ngày 02/01/2027 thì nhờ Claude cập nhật (`git pull` trong thư mục skill).
+
+Khung chat Claude trên web hoặc điện thoại không hợp để chạy bộ đọc này. Chỉ có điện thoại thì [tự thu giọng và ráp ngay trên web](https://dungclip.isavietnam.app/phong-thu#rap).
+
 ## Cài đặt
 
 Cần `ffmpeg`, Node 18 trở lên, Python 3.12. Bản này đã chạy thử trên Linux; Windows và macOS chưa thử.
@@ -35,7 +45,7 @@ python3.12 -m venv .giong && .giong/bin/pip install vieneu soundfile numpy "numb
 python3.12 -m venv .dung && .dung/bin/pip install faster-whisper soundfile numpy praat-parselmouth
 ```
 
-`doc_giong.py` và `tao_mau_giong.py` chạy bằng `.giong/bin/python`, các tệp còn lại bằng `.dung/bin/python`. Lần đầu máy tự tải mô hình giọng và mô hình nghe, khá nặng.
+`doc_giong.py` và `tao_mau_giong.py` chạy bằng `.giong/bin/python`, các tệp còn lại bằng `.dung/bin/python`. Trên Windows, đường dẫn là `.giong\Scripts\python.exe`, `.dung\Scripts\python.exe`, và nên đặt `PYTHONUTF8=1` khi chạy lẻ từng lệnh. Lần đầu máy tự tải mô hình giọng và mô hình nghe, khá nặng.
 
 ## Chạy thử clip mẫu
 
@@ -47,7 +57,14 @@ cd xuong
 ../.dung/bin/python dung.py ../tin/mau_cho-noi.json /tmp/thu --anh 1,5,9
 ```
 
-Làm trọn clip:
+Làm trọn clip có giọng đọc thật, một lệnh:
+
+```bash
+cd xuong
+python3 lam_clip.py ../tin/mau_cho-noi.json /tmp/clip --luot 5
+```
+
+Hoặc chạy lẻ từng bước:
 
 ```bash
 cd xuong

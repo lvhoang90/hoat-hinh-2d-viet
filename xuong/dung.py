@@ -7,6 +7,8 @@ from tin_loi import nap, cap
 SR = 48000; FPS = 30; O = pathlib.Path(__file__).parent
 p = argparse.ArgumentParser(); p.add_argument('tin'); p.add_argument('dir'); p.add_argument('--nhip', type=float, default=1.0); p.add_argument('--anh'); p.add_argument('--tieng', action='store_true', help='chỉ trộn lại tiếng, giữ hình đã quay'); a = p.parse_args()
 d = pathlib.Path(a.dir).resolve(); T = nap(a.tin)
+if not (d/'giong'/'00.wav').exists(): sys.exit(f'Chưa có giọng đọc trong {d}. Chạy: python lam_clip.py {a.tin} {a.dir}')
+if (d/'giong'/'GIA').exists() and not a.anh: sys.exit(f'Đang là giọng GIẢ, clip sẽ không có lời đọc nên không xuất mp4. Chạy: python lam_clip.py {a.tin} {a.dir}')
 kf = pathlib.Path(a.tin).resolve().with_suffix('.js')
 if kf.exists(): T['kich'] = kf.as_uri()
 sh = lambda *c: subprocess.run([str(x) for x in c], check=True)

@@ -1,10 +1,10 @@
 // Quay sân khấu thành khung hình: node quay.mjs <thư mục dựng> <fps> [giây,giây,...]
-import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process'; import { fileURLToPath } from 'url';
+import { createRequire } from 'module'; import fs from 'fs'; import { spawn } from 'child_process'; 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [d, fps, anh, chi] = process.argv.slice(2), F = +fps, T = JSON.parse(fs.readFileSync(d + '/dung.json', 'utf8').replaceAll('file:///', 'http://x/')); if (chi) T.kieu = 'chung';   // chi: chỉ quay lại phần cuối với thẻ kết dùng chung cho Reels, Zalo
-const san = 'http://x' + path.join(path.dirname(fileURLToPath(import.meta.url)), 'san_khau.html');
+const san = new URL('san_khau.html', import.meta.url).href.replace('file:///', 'http://x/');      // chạy được cả trên Windows: file:///C:/... thành http://x/C:/...
 const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
-const mo = async () => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('console', m => m.type() == 'error' && !/404/.test(m.text()) && console.error(m.text())); p.on('pageerror', e => { console.error('LỖI', e.message); process.exitCode = 1 }); await p.route('http://x/**', r => { const f = decodeURIComponent(new URL(r.request().url()).pathname); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }) }); await p.goto(san); await p.evaluate(x => nap(x), T); return p };
+const mo = async () => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('console', m => m.type() == 'error' && !/404/.test(m.text()) && console.error(m.text())); p.on('pageerror', e => { console.error('LỖI', e.message); process.exitCode = 1 }); await p.route('http://x/**', r => { const g = decodeURIComponent(new URL(r.request().url()).pathname), f = process.platform == 'win32' ? g.slice(1) : g; return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }) }); await p.goto(san); await p.evaluate(x => nap(x), T); return p };
 if (anh && anh != '-') { const p = await mo(); fs.mkdirSync(d + '/anh', { recursive: true }); for (const s of anh.split(',')) { await p.evaluate(t => toi(t), +s); await p.screenshot({ path: `${d}/anh/${s}.jpg`, type: 'jpeg', quality: 85 }) } }
 else {
   const n = Math.round(T.dai * F), W = 4, k = Math.ceil(n / W);

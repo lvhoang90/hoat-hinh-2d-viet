@@ -3,7 +3,7 @@
 import json, pathlib, sys, numpy as np, parselmouth
 def nap_cum(f=pathlib.Path(__file__).parent.parent/'tin'/'cum-tu.txt'):
     R = {}
-    for l in open(f):
+    for l in open(f, encoding='utf-8'):
         W, B = [], set()
         for w in l.split():
             if w == '/': B.add(len(W)-1)
@@ -39,6 +39,6 @@ if __name__ == '__main__':
             if c not in D: print(i, 'CHƯA CÓ CỤM:', c); continue
             R = []
             for f in sorted(L.glob(ma(k.get('giong', T['giong']), c)+'_*.json')):
-                q = json.load(open(f))
+                q = json.load(open(f, encoding='utf-8'))
                 if len(q[3]) == len(c.split()): R.append((phat(c, D[c], khoang(f.with_suffix('.wav'), c, q[3])), q[0], round(q[2], 2), f.stem[-1]))
             print(i, c, '\n   ', ' '.join(f'{r[3]}:{r[0][0]:.1f}' for r in R)); [print('      ', r[3], r[0][1], r[0][2]) for r in R if r[0][1]][:4]
