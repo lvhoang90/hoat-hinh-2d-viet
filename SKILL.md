@@ -20,7 +20,8 @@ python lam_clip.py --kiem
 (Dùng `python3` hoặc `py` tùy máy.) Còn dòng `THIẾU` thì cho người dùng xem danh sách và lệnh cài, họ đồng ý thì cài rồi kiểm lại.
 
 - **Không giao clip thiếu lời đọc mà không nói.** Giọng giả chỉ là tiếng xè giữ chỗ để chụp khung hình, không phải giọng đọc.
-- Máy không cài được (khung chat web, không tải được mô hình): nói thẳng là chưa làm được giọng ở đây. Chỉ hai lối ra: làm trên Claude Code ở máy tính, hoặc tự thu giọng rồi ráp ở https://dungclip.isavietnam.app/phong-thu#rap.
+- Máy không cài được (khung chat web, không tải được mô hình): nói thẳng là chưa làm được giọng ở đây. Các lối ra: dùng giọng v4 (dưới đây), làm trên Claude Code ở máy tính, hoặc tự thu giọng rồi ráp ở https://dungclip.isavietnam.app/phong-thu#rap.
+- **Giọng v4** (`"giong": "v4:my-duyen@1.5"`, thêm ở `README.md`): không cần cài bộ đọc, nhưng lời đọc được gửi lên máy chủ VieNeu. Nói rõ điều này và chờ người dùng đồng ý mới đổi. Hết phần miễn phí trong ngày thì dừng, không gọi cố.
 - Không tự thay bằng dịch vụ giọng khác, nhất là dịch vụ trả tiền, khi người dùng chưa đồng ý.
 
 ## Trình tự
@@ -42,7 +43,7 @@ Chạy trong thư mục `xuong/`. `T` là `../tin/<ma>.json`, `D` là một thư
 - `dan`: chữ lớn bật lên. `tai` là cụm chữ trong lời (hoặc 0 để hiện ngay), `mau` là `vang`, `do`, `trang`, `co` là cỡ, `y` thường 15.
 - `am`: `["boing", "cụm chữ", lệch giây, độ to]`. Tên có sẵn nằm trong `xuong/am/`.
 - `tit`: hai dòng bảng tên, chỉ hiện ở đầu clip. `nghi`: số giây lặng thêm sau câu cho miếng cười.
-- `giong` ở cảnh: đổi giọng cho riêng câu đó, ví dụ nhân vật nam nói.
+- `giong` ở cảnh: đổi giọng cho riêng câu đó, ví dụ nhân vật nam nói. Ghi `v4:<mã>@<tốc độ>` là giọng v4.
 - `nguon`: tên báo và link. Tên báo hiện trên clip.
 
 `tin/cum-tu.txt`: mỗi câu một dòng, dấu `/` là chỗ được ngắt hơi. Có dòng này thì máy bắt được lượt ngắt sai cụm nghĩa.

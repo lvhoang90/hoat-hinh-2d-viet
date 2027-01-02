@@ -29,6 +29,27 @@ Nghe tiếng xè xè thay vì lời đọc nghĩa là clip đang dùng giọng g
 
 Khung chat Claude trên web hoặc điện thoại không hợp để chạy bộ đọc này. Chỉ có điện thoại thì [tự thu giọng và ráp ngay trên web](https://dungclip.isavietnam.app/phong-thu#rap).
 
+## Giọng v4, khỏi cài bộ đọc
+
+Máy khó cài VieNeu-TTS thì dùng giọng v4. Giọng này chạy trên máy chủ của VieNeu, không cần tài khoản. Chỉ cần ghi tên giọng vào dòng `giong` của tệp tin, hoặc của riêng một cảnh. Số sau `@` là tốc độ đọc.
+
+| Ghi ở dòng `giong` | Hợp với |
+|---|---|
+| `v4:my-duyen@1.5` | Nữ, dẫn chuyện nhịp nhanh |
+| `v4:mai-be-phuong@1.2` | Nữ miền Nam, vui nhộn |
+| `v4:dang-quan@1.2` | Nam miền Nam, nói chuyện đồ công nghệ |
+| `v4:adam-2@1.15` | Nam giọng Bắc, đọc tin nghiêm túc |
+
+Xem thêm giọng ở [trang VieNeu](https://www.vieneu.io/giong-doc). Câu nhờ Claude:
+
+> Dùng skill hoat-hinh-2d-viet, đổi clip này sang giọng `v4:my-duyen@1.5`, cho nhân vật nam nói giọng `v4:dang-quan@1.2`, rồi dựng lại.
+
+Cần biết trước khi dùng:
+
+- **Lời đọc được gửi lên máy chủ VieNeu.** Nội dung riêng tư thì dùng giọng v3 cài trên máy.
+- Miễn phí khoảng 3.000 ký tự và 20 lần gọi mỗi ngày, tính theo mạng đang dùng (số liệu ngày 02/01/2027, họ có thể đổi). Máy tự đếm và dừng khi gần hết.
+- Vẫn cần ffmpeg, Node và môi trường `.dung` để dựng hình, khớp phụ đề.
+
 ## Cài đặt
 
 Cần `ffmpeg`, Node 18 trở lên, Python 3.12. Bản này đã chạy thử trên Linux; Windows và macOS chưa thử.
@@ -41,7 +62,7 @@ npx playwright install chromium
 Giọng đọc và máy nghe lại nên để hai môi trường riêng:
 
 ```bash
-python3.12 -m venv .giong && .giong/bin/pip install vieneu soundfile numpy "numba>=0.61" "llvmlite>=0.44" praat-parselmouth
+python3.12 -m venv .giong && .giong/bin/pip install "vieneu>=3.9.1" soundfile numpy "numba>=0.61" "llvmlite>=0.44" praat-parselmouth
 python3.12 -m venv .dung && .dung/bin/pip install faster-whisper soundfile numpy praat-parselmouth
 ```
 
@@ -81,7 +102,7 @@ Clip nằm ở `/tmp/clip/mau_cho-noi.mp4`.
 - `xuong/kenh.js`: tên kênh, ID, ảnh đại diện.
 - `xuong/thuong_hieu.css`: màu và phông.
 - `xuong/2d/dien_vien.js`: thêm nhân vật riêng.
-- Giọng: ghi tên một giọng có sẵn của VieNeu-TTS vào dòng `giong`, hoặc tạo mẫu nói nhanh bằng `tao_mau_giong.py`.
+- Giọng: ghi tên một giọng có sẵn của VieNeu-TTS vào dòng `giong`, dùng giọng v4 ở mục trên, hoặc tạo mẫu nói nhanh bằng `tao_mau_giong.py`.
 
 Cách viết kịch bản, tọa độ, vùng an toàn: xem `SKILL.md`.
 
