@@ -40,6 +40,8 @@ Máy khó cài VieNeu-TTS thì dùng giọng v4. Giọng này chạy trên máy 
 | `v4:dang-quan@1.2` | Nam miền Nam, nói chuyện đồ công nghệ |
 | `v4:adam-2@1.15` | Nam giọng Bắc, đọc tin nghiêm túc |
 
+Giọng Mỹ Duyên v4 khá hiền, nên máy tự nâng cao độ ở câu hỏi và câu cảm thán. Muốn đổi thì thêm `"nhan"` vào tệp tin hoặc một cảnh: `0` tắt, `1` vừa, `1.4` nhiều. Giọng khác cũng dùng được.
+
 Xem thêm giọng ở [trang VieNeu](https://www.vieneu.io/giong-doc). Câu nhờ Claude:
 
 > Dùng skill hoat-hinh-2d-viet, đổi clip này sang giọng `v4:my-duyen@1.5`, cho nhân vật nam nói giọng `v4:dang-quan@1.2`, rồi dựng lại.

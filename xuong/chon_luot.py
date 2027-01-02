@@ -29,7 +29,7 @@ for i, k in enumerate(T['canh']):
         R = [(json.load(open(f, encoding='utf-8')), f) for f in sorted(L.glob(ma(k.get('giong', T['giong']), c)+'_*.json'))]
         R = [r for r in R if r[1].stem.endswith('_'+str(T.get('ghim', {}).get(c)))] or R     # "ghim": {câu: số lượt} khi người nghe chọn tay
         R = [r for r in R if r[1] in DO]; (n, sai, p, moc), f = min([r for r in R if NG.get(r[1], (0,))[0] == 0 and r[0][0] <= min(q[0][0] for q in R)+1 and r[0][2] > .85] or R, key=gia); tong += n; z = cao_do.diem(DO[f], *MB[GI[f.stem[:10]]])
-        x, sr = sf.read(f.with_suffix('.wav')); x = cao_do.keo(x, sr, z[1]); W = c.split(); dai = len(x)/sr
+        x, sr = sf.read(f.with_suffix('.wav')); x = cao_do.keo(x, sr, z[1]); gk = k.get('giong', T['giong']); x = cao_do.nhan(x, sr, c, k.get('nhan', T.get('nhan', cao_do.NHAN.get(gk.split('@')[0], 0)))); W = c.split(); dai = len(x)/sr
         assert len(moc) == len(W), (c, len(moc), len(W))
         moc[0] = 0.02; b = [j for j in range(len(W)) if moc[j] is not None]
         g = np.interp(range(len(W)+1), b+[len(W)], [moc[j] for j in b]+[dai]).tolist()

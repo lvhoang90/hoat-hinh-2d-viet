@@ -45,3 +45,17 @@ def keo(x, sr, lech):
     m = call(parselmouth.Sound(np.asarray(x, float), sr), 'To Manipulation', .01, 65, 500); p = call(m, 'Extract pitch tier')
     call(p, 'Multiply frequencies', 0, 1e3, 2**(-np.sign(lech)*min(1.5, abs(lech)-.4)/12)); call([m, p], 'Replace pitch tier')
     y = call(m, 'Get resynthesis (overlap-add)').values[0]; return np.pad(y, (0, max(0, len(x)-len(y))))[:len(x)]
+NHAN = {'v4:my-duyen': 1}              # giọng đọc hiền, câu hỏi và câu cảm thán cần nâng thêm. Đổi mức trong tệp tin: "nhan": 0 (tắt), 1, 1.5
+def nhan(x, sr, c, muc):
+    """Nâng giọng câu hỏi, câu cảm thán: cao hơn cả câu, lên xuống rộng hơn, hất lên ở đuôi. Giữ nguyên nhịp và hướng đi của từng dấu (PSOLA)."""
+    hoi, than = c.rstrip('"” ').endswith('?'), c.rstrip('"” ').endswith('!')
+    if not muc or not (hoi or than): return x
+    from parselmouth.praat import call
+    dai = len(x)/sr; m = call(parselmouth.Sound(np.asarray(x, float), sr), 'To Manipulation', .01, 75, 600); p = call(m, 'Extract pitch tier'); n = int(call(p, 'Get number of points'))
+    if n < 8: return x
+    t = np.array([call(p, 'Get time from index', i+1) for i in range(n)]); h = 12*np.log2(np.array([call(p, 'Get value at index', i+1) for i in range(n)])); g = np.median(h)
+    duoi = np.clip((t-(dai-.75))/.6, 0, 1); duoi = duoi*duoi*(3-2*duoi)             # đuôi câu hất lên dần trong 0,75 giây cuối
+    moi = g+np.clip((h-g)*(1+.3*muc), -7, 8.5)+muc*((1.0 if hoi else 1.5)+duoi*(2.6 if hoi else 1.3))
+    call(p, 'Remove points between', 0, dai)
+    for a, b in zip(t, moi): call(p, 'Add point', float(a), float(2**(b/12)))
+    call([m, p], 'Replace pitch tier'); y = call(m, 'Get resynthesis (overlap-add)').values[0]; return np.pad(y, (0, max(0, len(x)-len(y))))[:len(x)]
